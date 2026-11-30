@@ -1,6 +1,7 @@
 title_name = "Super Meat Boy" # Prototype (July 14th 2010)
 title_id = "58410A5A" # XA-2650
 hash = "1BA35AFBF9C1B755" # default.xex
+#media_id = "35D3F9C8"
 
 [[patch]]
     name = "Menu Selection"

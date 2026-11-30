@@ -1,0 +1,60 @@
+title_name = "Infinite Undiscovery"
+title_id = "535107DB" # SQ-2011
+hash = "5078052B0CAF0654" # default.xex (Disc 1)
+#media_id = "625D4D59" # Disc 1 (USA)
+
+[[patch]]
+    name = "Fix Vesplume Tower Orb of Patience soft-lock"
+    desc = "The Orb of Patience pedestal's trigger zone is a 100-unit cube the player can't quite reach in Xenia, so the 'use orb' event never starts and the game soft-locks. This enlarges only that trigger (event 0x9847) to a 400-unit cube when it loads, so the normal event plays: the orb is used up and the door opens, matching a real Xbox 360 save."
+    author = "vAlienated"
+    is_enabled = false
+
+    # Trigger loader, after box setup: stw r11,0xaf4(r30) -> bl 0x82968960
+    [[patch.be32]]
+        address = 0x825ac9c4
+        value = 0x483bbf9d
+
+    # Code cave in .text alignment padding
+    # stw r11,0xaf4(r30) (original instruction: store event ID)
+    [[patch.be32]]
+        address = 0x82968960
+        value = 0x917e0af4
+    # cmplwi cr6,r11,0x9847 (Orb of Patience pedestal trigger?)
+    [[patch.be32]]
+        address = 0x82968964
+        value = 0x2b0b9847
+    # bnelr cr6 (any other trigger: unchanged)
+    [[patch.be32]]
+        address = 0x82968968
+        value = 0x4c9a0020
+    # lis r12,0x4348 (200.0f)
+    [[patch.be32]]
+        address = 0x8296896c
+        value = 0x3d804348
+    # stw r12,0xb94(r30) (half-size X)
+    [[patch.be32]]
+        address = 0x82968970
+        value = 0x919e0b94
+    # stw r12,0xb98(r30) (half-size Y)
+    [[patch.be32]]
+        address = 0x82968974
+        value = 0x919e0b98
+    # stw r12,0xb9c(r30) (half-size Z)
+    [[patch.be32]]
+        address = 0x82968978
+        value = 0x919e0b9c
+    # lis r12,0x43ad / ori r12,r12,0x3480 (346.41f = 200*sqrt(3), bounding radius)
+    [[patch.be32]]
+        address = 0x8296897c
+        value = 0x3d8043ad
+    [[patch.be32]]
+        address = 0x82968980
+        value = 0x618c3480
+    # stw r12,0xb80(r30)
+    [[patch.be32]]
+        address = 0x82968984
+        value = 0x919e0b80
+    # blr
+    [[patch.be32]]
+        address = 0x82968988
+        value = 0x4e800020

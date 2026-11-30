@@ -1,0 +1,14 @@
+title_name = "Super Meat Boy" # Prototype (July 14th 2010)
+title_id = "58410A5A" # XA-2650
+hash = "1BA35AFBF9C1B755" # default.xex
+#media_id = "35D3F9C8"
+
+[[patch]]
+    name = "Menu Selection"
+    desc = "Make selection in the Main Menu work by patching an address as specified in the description of the prototype on its https://hiddenpalace.org/Super_Meat_Boy_(Jul_14,_2010_prototype) page"
+    author = "PlayerGameSK"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x82104c28
+        value = 0x38600001

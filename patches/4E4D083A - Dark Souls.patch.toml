@@ -1,0 +1,33 @@
+title_name = "Dark Souls"
+title_id = "4E4D083A" # NM-2106
+hash = "7E053710D38DBFE4" # default.xex
+#media_id = "11DACC57"
+
+[[patch]]
+    name = "Debug Menu"
+    desc = "Boots into the developer menu instead of the title screen."
+    author = "has207"
+    is_enabled = false
+
+    # Allocates the menu step at its full 0x28 bytes.
+    [[patch.be32]]
+        address = 0x822dd46c
+        value = 0x38600028
+    # Clears the menu's cursor, child step and auto-select fields, then enters the menu state.
+    [[patch.array]]
+        address = 0x830d8000
+        value = "396000009163001C916300209163002439600008916300084E800020"
+    # The step's idle state runs the code above.
+    [[patch.be32]]
+        address = 0x830e6414
+        value = 0x830d8000
+    # Boot waits on the menu instead of opening the title screen.
+    [[patch.be32]]
+        address = 0x822dd8dc
+        value = 0x807d0044
+    [[patch.be32]]
+        address = 0x822dd8e0
+        value = 0x907d0034
+    [[patch.be32]]
+        address = 0x822dd8e4
+        value = 0x48000034

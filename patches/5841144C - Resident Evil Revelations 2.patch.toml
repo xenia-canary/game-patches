@@ -1,0 +1,19 @@
+title_name = "Resident Evil: Revelations 2"
+title_id = "5841144C" # XA-5196
+hash = "E8E31A9BA07EB17D" # default.xex
+#media_id = [
+#    "639D55D4", # XBLA: 8F6A9A988D79858E6EC737387ADF81AFF25AF85A58
+#    "4D8D9CDE"  # Disc (USA, Europe): https://redump.info/disc/58917
+#]
+
+[[patch]]
+    name = "60 FPS"
+    author = "illusiony"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x820072c8
+        value = 0x42700000
+    [[patch.be8]]
+        address = 0x834f3bbb
+        value = 0x01

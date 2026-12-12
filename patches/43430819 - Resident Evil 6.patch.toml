@@ -1,0 +1,16 @@
+title_name = "Resident Evil 6"
+title_id = "43430819" # CC-2073
+hash = "44A96367B5C19FB1" # default.xex
+#media_id = "4EA1CC2E" # Disc (World): https://redump.info/disc/38938
+
+[[patch]]
+    name = "60 FPS"
+    author = "illusiony"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x820044a4
+        value = 0x42700000
+    [[patch.be8]]
+        address = 0x83810553
+        value = 0x01

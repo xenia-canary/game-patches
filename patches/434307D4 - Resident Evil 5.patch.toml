@@ -4,21 +4,30 @@ hash = "EBE8DC47EB9402EC" # default.xex
 #media_id = "5B2A79D5" # Disc (World): https://redump.info/disc/9689
 
 [[patch]]
+    name = "60 FPS"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x822d7d90
+        value = 0xc1890b74
+    [[patch.be32]]
+        address = 0x822d7d9c
+        value = 0xc1a90b3c
+    [[patch.be32]]
+        address = 0x822d7da4
+        value = 0xd18b0044
+    [[patch.be8]]
+        address = 0x8290edbb
+        value = 0x01
+
+[[patch]]
     name = "Remove All Your Money"
     author = "Serenity"
     is_enabled = false
 
     [[patch.be32]]
         address = 0x8250a69c
-        value = 0x60000000
-
-[[patch]]
-    name = "Buy Items While Broke"
-    author = "Serenity"
-    is_enabled = false
-
-    [[patch.be32]]
-        address = 0x821bc1a4
         value = 0x60000000
 
 [[patch]]

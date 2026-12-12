@@ -1,0 +1,19 @@
+title_name = "Resident Evil: Revelations"
+title_id = "43430833" # CC-2099
+hash = "ADE9590DE9F292C9" # default.xex
+#media_id = "09767E37" # Disc (World): https://redump.info/disc/58916
+
+[[patch]]
+    name = "60 FPS"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x829ca920
+        value = 0x3d208201
+    [[patch.be32]]
+        address = 0x829ca924
+        value = 0xc189d0c4
+    [[patch.be8]]
+        address = 0x82fd5a73
+        value = 0x01

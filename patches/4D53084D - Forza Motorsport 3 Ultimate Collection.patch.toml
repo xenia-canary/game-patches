@@ -43,7 +43,7 @@ hash = [ # default.xex
 
 [[patch]]
     name = "Replay motion blur during gameplay"
-    desc = "Disables the fake texture-based road motion blur and enables the motion blur effect from replays during gameplay."
+    desc = "Disables the fake texture-based road motion blur and enables the motion blur effect from replays during gameplay. Breaks the virtual mirror when in the hood and bumper views."
     author = "RokkuDayo"
     is_enabled = true
 

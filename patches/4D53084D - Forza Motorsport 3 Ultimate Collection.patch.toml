@@ -35,7 +35,7 @@ hash = [ # default.xex
     name = "Force 1-vblank present interval"
     desc = "Force the render-thread present interval to one vblank. This will cause replays, menus, and other scenarios in the game that are capped to half of the emulated display cap (30 FPS in vanilla) to run at its full refresh (60 FPS in vanilla). This produces more stable frametimes than running an uncapped emulated display and doesn't speed up animations or break their logic. Make sure guest_display_refresh_cap is set to true on the game-specific overrides."
     author = "RokkuDayo"
-    is_enabled = true
+    is_enabled = false
 
     [[patch.be32]]
         address = 0x821E2D24
@@ -45,7 +45,7 @@ hash = [ # default.xex
     name = "Replay motion blur during gameplay"
     desc = "Disables the fake texture-based road motion blur and enables the motion blur effect from replays during gameplay. Breaks the virtual mirror when in the hood and bumper views."
     author = "RokkuDayo"
-    is_enabled = true
+    is_enabled = false
 
     [[patch.be32]]
         address = 0x822A658C
@@ -76,7 +76,7 @@ hash = [ # default.xex
     name = "0.5x motion blur exposure"
     desc = "Scale the exposure input for the replay motion blur pass by 0.5."
     author = "RokkuDayo"
-    is_enabled = true
+    is_enabled = false
 
     [[patch.be32]]
         address = 0x8279C464

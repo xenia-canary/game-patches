@@ -50,9 +50,9 @@ hash = [ # default.xex
     [[patch.be32]]
         address = 0x822a658c
         value = 0x38800001 # li r4, 1
-		
+
     # disable fake road motion blur.
-	[[patch.be32]]
+    [[patch.be32]]
         address = 0x8283e19c
         value = 0x48329a30 # branch from the threshold writeback
 
@@ -97,7 +97,7 @@ hash = [ # default.xex
     [[patch.be32]]
         address = 0x82b67be8
         value = 0x4bc34880 # resume before exposure multiplication.
-		
+
     # disable motion blur in photo mode.
     [[patch.be32]]
         address = 0x822ae9d4

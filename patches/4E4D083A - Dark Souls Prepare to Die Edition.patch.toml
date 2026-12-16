@@ -1,0 +1,33 @@
+title_name = "Dark Souls Prepare to Die Edition"
+title_id = "4E4D083A" # NM-2106
+hash = "ADCE829C6C3CD895" # default.xex
+#media_id = "53830F53"
+
+[[patch]]
+    name = "Debug Menu"
+    desc = "Boots into the developer menu instead of the title screen."
+    author = "has207"
+    is_enabled = false
+
+    # Allocates the menu step at its full 0x28 bytes.
+    [[patch.be32]]
+        address = 0x822f301c
+        value = 0x38600028
+    # Clears the menu's cursor, child step and auto-select fields, then enters the menu state.
+    [[patch.array]]
+        address = 0x83118000
+        value = "396000009163001C916300209163002439600008916300084E800020"
+    # The step's idle state runs the code above.
+    [[patch.be32]]
+        address = 0x831267c4
+        value = 0x83118000
+    # Boot waits on the menu instead of opening the title screen.
+    [[patch.be32]]
+        address = 0x822f344c
+        value = 0x807d0044
+    [[patch.be32]]
+        address = 0x822f3450
+        value = 0x907d0034
+    [[patch.be32]]
+        address = 0x822f3454
+        value = 0x4800003c

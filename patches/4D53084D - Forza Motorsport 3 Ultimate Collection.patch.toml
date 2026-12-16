@@ -28,8 +28,8 @@ hash = [ # default.xex
     is_enabled = false
 
     [[patch.be32]]
-        address = 0x8225ED60
-        value = 0x9BBF09B4
+        address = 0x8225ed60
+        value = 0x9bbf09b4
 
 [[patch]]
     name = "Force 1-vblank present interval"
@@ -38,7 +38,7 @@ hash = [ # default.xex
     is_enabled = false
 
     [[patch.be32]]
-        address = 0x821E2D24
+        address = 0x821e2d24
         value = 0x38800001 # li r4, 1
 
 [[patch]]
@@ -48,29 +48,29 @@ hash = [ # default.xex
     is_enabled = false
 
     [[patch.be32]]
-        address = 0x822A658C
+        address = 0x822a658c
         value = 0x38800001 # li r4, 1
 		
-    # Disable fake road motion blur.
+    # disable fake road motion blur.
 	[[patch.be32]]
-        address = 0x8283E19C
-        value = 0x48329A30 # Branch from the threshold writeback
+        address = 0x8283e19c
+        value = 0x48329a30 # branch from the threshold writeback
 
     [[patch.be32]]
-        address = 0x82B67BCC
-        value = 0x3D6045BB # lis r11, 0x45bb
+        address = 0x82b67bcc
+        value = 0x3d6045bb # lis r11, 0x45bb
 
     [[patch.be32]]
-        address = 0x82B67BD0
-        value = 0x616B8000 # ori r11, r11, 0x8000
+        address = 0x82b67bd0
+        value = 0x616b8000 # ori r11, r11, 0x8000
 
     [[patch.be32]]
-        address = 0x82B67BD4
-        value = 0x917E00E8 # stw r11, 0xe8(r30)
+        address = 0x82b67bd4
+        value = 0x917e00e8 # stw r11, 0xe8(r30)
 
     [[patch.be32]]
-        address = 0x82B67BD8
-        value = 0x4BCD65C8 # Resume at the original r11 reload
+        address = 0x82b67bd8
+        value = 0x4bcd65c8 # resume at the original r11 reload
 
 [[patch]]
     name = "0.5x motion blur exposure"
@@ -79,46 +79,46 @@ hash = [ # default.xex
     is_enabled = false
 
     [[patch.be32]]
-        address = 0x8279C464
-        value = 0x483CB778 # Redirect the local exposure conversion load.
+        address = 0x8279c464
+        value = 0x483cb778 # redirect the local exposure conversion load.
 
     [[patch.be32]]
-        address = 0x82B67BDC
-        value = 0x3CE08201 # lis r7, 0x8201
+        address = 0x82b67bdc
+        value = 0x3ce08201 # lis r7, 0x8201
 
     [[patch.be32]]
-        address = 0x82B67BE0
-        value = 0xC0070F2C # Load the existing 500.0f constant.
+        address = 0x82b67be0
+        value = 0xc0070f2c # load the existing 500.0f constant.
 
     [[patch.be32]]
-        address = 0x82B67BE4
-        value = 0x3CE08200 # Restore the original r7 base.
+        address = 0x82b67be4
+        value = 0x3ce08200 # restore the original r7 base.
 
     [[patch.be32]]
-        address = 0x82B67BE8
-        value = 0x4BC34880 # Resume before exposure multiplication.
+        address = 0x82b67be8
+        value = 0x4bc34880 # resume before exposure multiplication.
 		
-    # Disable motion blur in photo mode.
+    # disable motion blur in photo mode.
     [[patch.be32]]
-        address = 0x822AE9D4
-        value = 0x488B9218 # Filter the live blur setting at frame state commit.
+        address = 0x822ae9d4
+        value = 0x488b9218 # filter the live blur setting at frame state commit.
 
     [[patch.be32]]
-        address = 0x82B67BEC
-        value = 0x899F0B99 # lbz r12, 0xb99(r31), requested photo mode.
+        address = 0x82b67bec
+        value = 0x899f0b99 # lbz r12, 0xb99(r31), requested photo mode.
 
     [[patch.be32]]
-        address = 0x82B67BF0
-        value = 0x698C0001 # xori r12, r12, 1
+        address = 0x82b67bf0
+        value = 0x698c0001 # xori r12, r12, 1
 
     [[patch.be32]]
-        address = 0x82B67BF4
-        value = 0x7D296038 # and r9, r9, r12
+        address = 0x82b67bf4
+        value = 0x7d296038 # and r9, r9, r12
 
     [[patch.be32]]
-        address = 0x82B67BF8
-        value = 0x993F0B8C # stb r9, 0xb8c(r31)
+        address = 0x82b67bf8
+        value = 0x993f0b8c # stb r9, 0xb8c(r31)
 
     [[patch.be32]]
-        address = 0x82B67BFC
-        value = 0x4B746DDC # Resume at the next renderer state store.
+        address = 0x82b67bfc
+        value = 0x4b746ddc # resume at the next renderer state store.

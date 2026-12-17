@@ -119,3 +119,13 @@ hash = "13D07541617C6257" # default.xex
     [[patch.be32]]
         address = 0x82a3a0f0
         value = 0x60000000
+
+[[patch]]
+    name = "Custom vehicles in Showdown Town"
+    author = "Thelastoflogic"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x8258e308
+        value = 0x4bfffdd0
+

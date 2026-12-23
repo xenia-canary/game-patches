@@ -122,6 +122,7 @@ hash = "13D07541617C6257" # default.xex
 
 [[patch]]
     name = "Custom vehicles in Showdown Town"
+    desc = "The "RETURN TO TITLE SCREEN" button in the pause menu is remapped to open the vehicle selector."
     author = "Thelastoflogic"
     is_enabled = false
 

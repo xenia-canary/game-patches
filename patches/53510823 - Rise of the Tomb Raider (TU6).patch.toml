@@ -1,0 +1,17 @@
+title_name = "Rise of the Tomb Raider" # TU6
+title_id = "53510823" # SQ-2083
+hash = "5A9ED55F8B78D99B" # default.xex
+#media_id = "0A657B25" # Disc (USA, Europe): https://redump.info/disc/38454
+
+[[patch]]
+    name = "Load to Main Menu"
+    desc = "Prevents softlock during auto-save message. Bypasses unimplemented XamUserGetAgeGroup."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x82b23158
+        value = 0x386003e5
+    [[patch.be32]]
+        address = 0x82b2315c
+        value = 0x4e800020

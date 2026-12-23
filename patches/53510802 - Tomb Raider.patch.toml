@@ -11,6 +11,35 @@ hash = "34E3C875D0D9D552" # default.xex
     author = "Sowa_95"
     is_enabled = false
 
+    [[patch.be16]]
+        address = 0x821af6e2
+        value = 0x0e70
+
+[[patch]]
+    name = "Disable Anti Aliasing"
+    desc = "Improves overall sharpness at the cost of increased aliasing."
+    author = "Sowa_95"
+    is_enabled = false
+
     [[patch.be32]]
-        address = 0x82000c90
-        value = 0x00000000
+        address = 0x82195018
+        value = 0x48000034
+
+[[patch]]
+    name = "Disable Camera Shake"
+    desc = "Disables camera wobble and FOV pulse on impacts during gameplay. Cutscenes remain unchanged."
+    author = "playday3008 (PC), Sowa_95"
+    is_enabled = false
+
+    [[patch.be16]]
+        address = 0x8218d9e4
+        value = 0x4800
+    [[patch.be16]]
+        address = 0x8218da54
+        value = 0x4800
+    [[patch.be16]]
+        address = 0x826e41bc
+        value = 0x4800
+    [[patch.be16]]
+        address = 0x826e4228
+        value = 0x4800

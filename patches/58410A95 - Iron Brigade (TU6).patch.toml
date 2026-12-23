@@ -5,7 +5,6 @@ hash = "CF37AF559A37B77C" # default.xex
 
 [[patch]]
     name = "60 FPS"
-    desc = "Subtitles in prerendered cutscenes end prematurely."
     author = "Sowa_95"
     is_enabled = false
 
@@ -13,8 +12,14 @@ hash = "CF37AF559A37B77C" # default.xex
         address = 0x82077f0c
         value = 0x4270
     [[patch.be32]]
+        address = 0x82077fd0
+        value = 0x3c888889
+    [[patch.be32]]
         address = 0x82b618b0
         value = 0x3c888889
+    [[patch.be16]]
+        address = 0x8251129e
+        value = 0xe128
     [[patch.be8]]
         address = 0x8264d093
         value = 0x01

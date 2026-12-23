@@ -1,0 +1,22 @@
+title_name = "Resident Evil 5" # TU5
+title_id = "434307D4" # CC-2004
+hash = "FAE698B124CC87AA" # default.xex
+#media_id = "5B2A79D5" # Disc (World): https://redump.info/disc/9689
+
+[[patch]]
+    name = "60 FPS"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x822d49e8
+        value = 0x3d004270
+    [[patch.be32]]
+        address = 0x822d49f4
+        value = 0xc1a9dc08
+    [[patch.be32]]
+        address = 0x822d49fc
+        value = 0x910b0044
+    [[patch.be8]]
+        address = 0x8295868b
+        value = 0x01

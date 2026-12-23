@@ -1,0 +1,40 @@
+title_name = "Castlevania: Lords of Shadow"
+title_id = "4B4E0809" # KN-2057
+hash = "DEC3FD97E47C31F4" # default.xex
+#media_id = [
+#    "2730C4A7", # Disc 1 (USA, Europe): https://redump.info/disc/21892
+#    "69A46155"  # Disc 2 (USA, Europe): https://redump.info/disc/21893
+#]
+
+[[patch]]
+    name = "Disable Camera Shake"
+    author = "Lucaz BIG BOSS Andrade (PC), Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x821e6558
+        value = 0x4e800020
+    [[patch.be32]]
+        address = 0x821e7ae8
+        value = 0x4e800020
+
+[[patch]]
+    name = "16x Anisotropic Filtering"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x82c3a020
+        value = 0x39200010 # 2x by default
+    [[patch.be32]]
+        address = 0x82c3a028
+        value = 0x913e002c
+
+[[patch]]
+    name = "Show FPS"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = 0x82c358e3
+        value = 0x01 # increase to show additional engine statistics

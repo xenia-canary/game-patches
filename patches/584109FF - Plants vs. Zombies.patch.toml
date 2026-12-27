@@ -20,3 +20,51 @@ hash = "1104C0A0690CD8EE" # default.xex
     [[patch.be32]]
         address = 0x8218b464
         value = 0x60000000
+
+[[patch]]
+    name = "Co-op Survival Save & Resume"
+    desc = "Saves co-op Survival levels (including Endless) on exit so they can be continued later, like in single-player."
+    author = "760194962"
+    is_enabled = false
+
+    [[patch.array]]
+        address = 0x8212def8
+        value = "2f0b004d419800242f0b00594098001c2f0b0054419800282f0b0057419900206000000060000000"
+
+    [[patch.be32]]
+        address = 0x822053b8
+        value = 0x485b3c49
+
+    [[patch.be32]]
+        address = 0x8220598c
+        value = 0x485b36f5
+
+    [[patch.array]]
+        address = 0x827b9000
+        value = "7d8802a69181fff89421ffa0817d00f4816b09cc4800017d409a0038807d01bc7fe4fb784ba4b4ed807d01c47fe4fb784ba4b4e1807d01a87fe4fb784ba4b4d5817d01b47fe4fb78386b00044ba4b4c5382100608181fff87d8803a63cc0feed4e800020"
+
+    [[patch.array]]
+        address = 0x827b9080
+        value = "7d8802a69181fff8fbe1fff09421ff907c7f1b784ba4c365817f00f4816b09cc480000f1409a0020480000597fe3fb784ba4c3494800004d817f01b43940ffff914b00a0382100708181fff87d8803a6ebe1fff04e800020"
+
+    [[patch.array]]
+        address = 0x827b9100
+        value = "815f01a4817f01a8917f01a4915f01a8815f01b0817f01b4917f01b0915f01b4815f01b8817f01bc917f01b8915f01bc815f01c0817f01c4917f01c0915f01c44e800020"
+
+    [[patch.array]]
+        address = 0x827b9190
+        value = "2f0b00594d9a00202f0b00544d9800202f0b00574d9900207f0b58404e800020"
+
+[[patch]]
+    name = "Co-op Imitater Fix"
+    desc = "Fixes the Imitater not responding in co-op once both players have picked 4 plants in total."
+    author = "760194962"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x8220c6c8
+        value = 0x485aca99
+
+    [[patch.array]]
+        address = 0x827b9160
+        value = "813e0e70810b09cc2f08004d4d9800202f0800594d990020391d039d5508103a7d28f02e4e800020"

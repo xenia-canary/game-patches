@@ -1,0 +1,16 @@
+title_name = "Forza Motorsport 4" # TU3 Europe, Australia; TU4 USA
+title_id = "4D530910" # MS-2320
+hash = "AE792356E8071FF6" # default.xex
+#media_id = [
+#    "61D62D9F", # Disc 1 (Europe, Australia): https://redump.info/disc/50817
+#    "26FF1101", # Disc 1 (USA):               https://redump.info/disc/79785
+#]
+
+[[patch]]
+    name = "Unlock Unicorn Cars"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be16]]
+        address = 0x820337f2
+        value = 0x3c32

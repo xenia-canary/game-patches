@@ -122,3 +122,12 @@ hash = [ # default.xex
     [[patch.be32]]
         address = 0x82b67be8
         value = 0x4bc34880 # resume before exposure multiplication.
+
+[[patch]]
+    name = "Unlock Unicorn Cars"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be16]]
+        address = 0x820210ba
+        value = 0x3c32

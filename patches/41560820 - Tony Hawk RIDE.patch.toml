@@ -1,0 +1,137 @@
+title_name = "Tony Hawk: RIDE"
+title_id = "41560820"
+hash = "5E93E1BE686826B9"
+media_id = "22FEF288"
+
+# Enable both gamepad mode and the startup board skip to play without the board.
+# The Road Trip fix uses code skipped by the board patch. Enable the board skip with it.
+
+[[patch]]
+    name = "Use developer gamepad mode"
+    desc = "Select the title's existing developer gamepad mode at its native initialization sites."
+    author = "kushWRA111TH"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x821a299c
+        value = 0x38800000
+
+    [[patch.be32]]
+        address = 0x821a29ac
+        value = 0x38800001
+
+    [[patch.be32]]
+        address = 0x821a5d20
+        value = 0x38800000
+
+    [[patch.be32]]
+        address = 0x821a5d30
+        value = 0x38800001
+
+[[patch]]
+    name = "Skip board connection and calibration at startup"
+    desc = "Keep normal title-screen setup and take the existing post-calibration transition."
+    author = "kushWRA111TH"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x822bac3c
+        value = 0x4800011c
+
+[[patch]]
+    name = "Road Trip loading crash fix"
+    desc = "Gives a model that is loaded twice its own copy instead of relocating the shared one a second time. Uses the code space freed by the calibration skip, so that patch has to stay on."
+    # TODO: Add the Road Trip fix author credit before review.
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x822bac40
+        value = 0x7d8802a6
+
+    [[patch.be32]]
+        address = 0x822bac44
+        value = 0x9181fff8
+
+    [[patch.be32]]
+        address = 0x822bac48
+        value = 0x9421ffa0
+
+    [[patch.be32]]
+        address = 0x822bac4c
+        value = 0x8163002c
+
+    [[patch.be32]]
+        address = 0x822bac50
+        value = 0x81430004
+
+    [[patch.be32]]
+        address = 0x822bac54
+        value = 0x7d635850
+
+    [[patch.be32]]
+        address = 0x822bac58
+        value = 0x7f0b5040
+
+    [[patch.be32]]
+        address = 0x822bac5c
+        value = 0x40980024
+
+    [[patch.be32]]
+        address = 0x822bac60
+        value = 0x38800000
+
+    [[patch.be32]]
+        address = 0x822bac64
+        value = 0x38a00000
+
+    [[patch.be32]]
+        address = 0x822bac68
+        value = 0x480dea61
+
+    [[patch.be32]]
+        address = 0x822bac6c
+        value = 0x2b030000
+
+    [[patch.be32]]
+        address = 0x822bac70
+        value = 0x419a0010
+
+    [[patch.be32]]
+        address = 0x822bac74
+        value = 0x7c7e1b78
+
+    [[patch.be32]]
+        address = 0x822bac78
+        value = 0x56d6003c
+
+    [[patch.be32]]
+        address = 0x822bac7c
+        value = 0x480de1e5
+
+    [[patch.be32]]
+        address = 0x822bac80
+        value = 0x7fc3f378
+
+    [[patch.be32]]
+        address = 0x822bac84
+        value = 0x480de16d
+
+    [[patch.be32]]
+        address = 0x822bac88
+        value = 0x38210060
+
+    [[patch.be32]]
+        address = 0x822bac8c
+        value = 0x8181fff8
+
+    [[patch.be32]]
+        address = 0x822bac90
+        value = 0x7d8803a6
+
+    [[patch.be32]]
+        address = 0x822bac94
+        value = 0x4e800020
+
+    [[patch.be32]]
+        address = 0x823994ec
+        value = 0x4bf21755

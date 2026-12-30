@@ -40,8 +40,8 @@ hash = "5E93E1BE686826B9" # default.xex
 
 [[patch]]
     name = "Road Trip loading crash fix"
-    desc = "Gives a model that is loaded twice its own copy instead of relocating the shared one a second time. Uses the code space freed by the calibration skip, so that patch has to stay on."
-    # TODO: Add the Road Trip fix author credit before review.
+    desc = "[REQUIRES THE ABOVE PATCHES] Gives a model that is loaded twice its own copy instead of relocating the shared one a second time. Uses the code space freed by the calibration skip, so that patch has to stay on."
+    author = "juanarchy"
     is_enabled = false
 
     [[patch.be32]]

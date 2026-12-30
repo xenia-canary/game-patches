@@ -1,7 +1,7 @@
 title_name = "Tony Hawk: RIDE"
-title_id = "41560820"
-hash = "5E93E1BE686826B9"
-media_id = "22FEF288"
+title_id = "41560820" # AV-2080
+hash = "5E93E1BE686826B9" # default.xex
+#media_id = "22FEF288"
 
 # Enable both gamepad mode and the startup board skip to play without the board.
 # The Road Trip fix uses code skipped by the board patch. Enable the board skip with it.

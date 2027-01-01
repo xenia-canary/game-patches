@@ -44,6 +44,16 @@ hash = "D48ABF1704CE5C4A" # default.xex
         value = 0x39600000
 
 [[patch]]
+    name = "Unlock Unicorn Cars and Barn Finds"
+    desc = "Barn finds available in the autoshop regardless if found or not, doesn't interfere with mission progress."
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be16]]
+        address = 0x82044022
+        value = 0x3c32
+
+[[patch]]
     name = "Disable hash checks"
     desc = "Allows modifying protected files."
     author = "Sowa_95"

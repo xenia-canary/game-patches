@@ -17,6 +17,15 @@ hash = "9418D950A761031F" # default.xex
         value = 0x01 # 0x00=unlimited; 0x01=60FPS; 0x02=30FPS
 
 [[patch]]
+    name = "Disable Motion Blur"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x8237fa0c
+        value = 0x39600000
+
+[[patch]]
     name = "Black Shading Fix"
     desc = "Disables MSAA"
     author = "HouseofTudor, Sowa_95"
@@ -34,3 +43,15 @@ hash = "9418D950A761031F" # default.xex
     [[patch.be32]]
         address = 0x8286b994
         value = 0x38a00010
+
+[[patch]]
+    name = "Show Frametime"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be8]]
+        address = 0x8312fe88
+        value = 0x01
+    [[patch.be8]]
+        address = 0x8312fe90
+        value = 0x01

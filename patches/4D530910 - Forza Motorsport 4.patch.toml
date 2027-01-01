@@ -25,3 +25,12 @@ hash = "06DEF37749E2CEAC" # default.xex
     [[patch.be32]]
         address = 0x823e7c70
         value = 0x9bbf08b7
+
+[[patch]]
+    name = "Unlock Unicorn Cars"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be16]]
+        address = 0x82033252
+        value = 0x3c32

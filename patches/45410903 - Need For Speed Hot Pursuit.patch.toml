@@ -1,0 +1,16 @@
+title_name = "Need For Speed: Hot Pursuit"
+title_id = "45410903" # EA-2307
+hash = "CD45E4956E1CE9FA" # Alaska.xex.DLL
+#media_id = [
+#    "A326F0A6", # Disc (Europe):     https://redump.info/disc/39514
+#    "B132B42D"  # Disc (USA, Korea): https://redump.info/disc/16841
+#]
+
+[[patch]]
+    name = "60 FPS"
+    author = "Sowa_95"
+    is_enabled = false
+
+    [[patch.be32]]
+        address = 0x8911ec44
+        value = 0x39400001
